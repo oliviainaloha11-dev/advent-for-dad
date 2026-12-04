@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24 Days for 아빠</title>
+  <meta name="description" content="one Christmas meme a day until Christmas">
+  <meta name="theme-color" content="#14123a">
+
+  <!-- Link preview card (Messages, email, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="24 Days for 아빠">
+  <meta property="og:description" content="one Christmas meme a day until Christmas">
+  <meta property="og:image" content="https://oliviainaloha11-dev.github.io/advent-for-dad/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A bright, candy-colored advent house with Santa, a reindeer and a snowman on the roof">
+  <meta property="og:url" content="https://oliviainaloha11-dev.github.io/advent-for-dad/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="24 Days for 아빠">
+  <meta name="twitter:description" content="one Christmas meme a day until Christmas">
+  <meta name="twitter:image" content="https://oliviainaloha11-dev.github.io/advent-for-dad/og-image.png">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Fredoka:wght@400;500;600;700&family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <!-- string of party lights across the top -->
+  <div class="lights" aria-hidden="true"></div>
+
+  <button id="snow-toggle" class="snow-toggle" type="button" aria-pressed="true">
+    <span aria-hidden="true">❄</span>
+    <span class="snow-toggle__label">snow on</span>
+  </button>
+
+  <header class="site-header">
+    <p id="preview-badge" class="preview-badge" hidden>preview mode · nothing is saved</p>
+    <h1>
+      <span class="h1-top">24 Days</span>
+      <span class="h1-bottom">for <span class="ko-word" lang="ko">아빠</span></span>
+    </h1>
+    <p class="subtitle">one Christmas meme a day. you’re welcome.</p>
+  </header>
+
+  <main>
+    <div class="house">
+      <!-- Roof, chimney, and the crew on top -->
+      <svg class="roof" viewBox="0 0 640 330" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Santa, a reindeer and a snowman hanging out on the roof" focusable="false">
+        <defs>
+          <pattern id="shingles" width="36" height="22" patternUnits="userSpaceOnUse">
+            <rect width="36" height="22" fill="#18b06a"/>
+            <path d="M0 22 A18 14 0 0 1 36 22" fill="#14995b"/>
+            <path d="M-18 11 A18 14 0 0 1 18 11 M18 11 A18 14 0 0 1 54 11" fill="#1fc47a" opacity=".55"/>
+          </pattern>
+          <pattern id="bricks" width="24" height="14" patternUnits="userSpaceOnUse">
+            <rect width="24" height="14" fill="#ff4d6d"/>
+            <path d="M0 7 H24 M0 14 H24 M12 0 V7 M0 7 V14 M24 7 V14" stroke="#c9184a" stroke-width="1.6"/>
+          </pattern>
+          <radialGradient id="noseGlow">
+            <stop offset="0" stop-color="#ff3b3b" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#ff3b3b" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- chimney (behind roof) -->
+        <g class="chimney">
+          <rect x="470" y="118" width="54" height="150" fill="url(#bricks)"/>
+          <rect x="462" y="106" width="70" height="18" rx="4" fill="#fff"/>
+          <path d="M462 120 q8 10 16 0 q8 10 16 0 q8 10 16 0 q8 10 16 0 q7 9 6 0" fill="#fff"/>
+          <circle class="smoke s1" cx="497" cy="92" r="11" fill="#fff"/>
+          <circle class="smoke s2" cx="505" cy="92" r="9" fill="#fff"/>
+          <circle class="smoke s3" cx="490" cy="92" r="8" fill="#fff"/>
+        </g>
+
+        <!-- roof -->
+        <polygon points="10,322 320,128 630,322" fill="#0e7a47"/>
+        <polygon points="26,316 320,138 614,316" fill="url(#shingles)"/>
+        <!-- icing along the eaves -->
+        <path d="M4 324 L320 124 L636 324" fill="none" stroke="#fff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M60 287 q6 16 12 0 M110 255 q6 18 12 0 M170 218 q6 14 12 0 M230 180 q6 18 12 0 M394 175 q6 18 12 0 M454 213 q6 14 12 0 M514 251 q6 18 12 0 M566 284 q6 15 12 0" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>
+
+        <!-- bulbs along the roof edge -->
+        <g class="roof-bulbs">
+          <circle cx="44" cy="300" r="6" fill="#ffd60a"/>
+          <circle cx="92" cy="270" r="6" fill="#ff4d6d"/>
+          <circle cx="140" cy="240" r="6" fill="#4cc9f0"/>
+          <circle cx="188" cy="210" r="6" fill="#c77dff"/>
+          <circle cx="236" cy="180" r="6" fill="#ffd60a"/>
+          <circle cx="284" cy="150" r="6" fill="#ff4d6d"/>
+          <circle cx="356" cy="150" r="6" fill="#4cc9f0"/>
+          <circle cx="404" cy="180" r="6" fill="#c77dff"/>
+          <circle cx="452" cy="210" r="6" fill="#ffd60a"/>
+          <circle cx="500" cy="240" r="6" fill="#ff4d6d"/>
+          <circle cx="548" cy="270" r="6" fill="#4cc9f0"/>
+          <circle cx="596" cy="300" r="6" fill="#c77dff"/>
+        </g>
+
+        <!-- round attic window with a star -->
+        <g transform="translate(320 250)">
+          <circle r="38" fill="#fff"/>
+          <circle r="31" fill="#ffd60a"/>
+          <circle r="31" fill="none" stroke="#ff9e00" stroke-width="3"/>
+          <path class="attic-star" d="M0 -18 L5 -6 L18 -6 L8 2 L12 15 L0 7 L-12 15 L-8 2 L-18 -6 L-5 -6 Z" fill="#ff4d6d"/>
+        </g>
+
+        <!-- SANTA: sitting on the left slope, waving -->
+        <g class="crew crew--santa" data-crew="santa" tabindex="0" role="button" aria-label="Santa. Tap to say hi">
+          <g transform="translate(150 212)">
+            <!-- sack -->
+            <g transform="translate(6 40)">
+            <path d="M-58 8 C-72 -18 -50 -46 -34 -40 C-18 -46 -6 -20 -16 8 Z" fill="#8d5524"/>
+            <path d="M-44 -40 l10 -8 l8 8" stroke="#5e3a19" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <rect x="-48" y="-30" width="12" height="10" rx="2" fill="#4cc9f0" transform="rotate(-12 -42 -25)"/>
+            <rect x="-32" y="-34" width="11" height="12" rx="2" fill="#ffd60a" transform="rotate(10 -27 -28)"/>
+            </g>
+            <!-- legs & boots -->
+            <rect x="-10" y="-6" width="14" height="22" rx="5" fill="#e63946"/>
+            <rect x="10" y="-6" width="14" height="22" rx="5" fill="#e63946"/>
+            <ellipse cx="-2" cy="18" rx="12" ry="7" fill="#1b1b2f"/>
+            <ellipse cx="19" cy="18" rx="12" ry="7" fill="#1b1b2f"/>
+            <!-- body -->
+            <ellipse cx="7" cy="-30" rx="32" ry="30" fill="#e63946"/>
+            <rect x="-25" y="-20" width="64" height="10" fill="#1b1b2f"/>
+            <rect x="0" y="-22" width="14" height="14" rx="2" fill="#ffd60a"/>
+            <rect x="4" y="-18" width="6" height="6" fill="#1b1b2f"/>
+            <path d="M7 -60 V-22" stroke="#fff" stroke-width="7"/>
+            <!-- resting arm -->
+            <path d="M-18 -42 C-30 -34 -30 -20 -20 -14" stroke="#e63946" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <circle cx="-19" cy="-13" r="6" fill="#fff"/>
+            <!-- waving arm -->
+            <g class="santa-arm">
+              <path d="M34 -44 C46 -52 52 -66 50 -80" stroke="#e63946" stroke-width="11" stroke-linecap="round" fill="none"/>
+              <rect x="42" y="-86" width="16" height="7" rx="3" fill="#fff"/>
+              <circle cx="50" cy="-92" r="7" fill="#1b1b2f"/>
+            </g>
+            <!-- head -->
+            <circle cx="7" cy="-74" r="19" fill="#ffcfa8"/>
+            <path d="M-14 -72 C-16 -46 0 -38 7 -38 C14 -38 30 -46 28 -72 C22 -62 16 -64 7 -64 C-2 -64 -8 -62 -14 -72 Z" fill="#fff"/>
+            <path d="M-2 -63 q9 -6 18 0" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <circle cx="7" cy="-70" r="4.5" fill="#ff8fa3"/>
+            <circle cx="0" cy="-78" r="2.4" fill="#1b1b2f"/>
+            <circle cx="14" cy="-78" r="2.4" fill="#1b1b2f"/>
+            <circle cx="-6" cy="-70" r="3.5" fill="#ffb3c1" opacity=".8"/>
+            <circle cx="20" cy="-70" r="3.5" fill="#ffb3c1" opacity=".8"/>
+            <!-- hat -->
+            <path d="M-12 -86 C-8 -112 18 -118 34 -104 C38 -96 40 -88 42 -82 C30 -96 14 -100 -12 -86 Z" fill="#e63946"/>
+            <rect x="-15" y="-92" width="44" height="11" rx="5.5" fill="#fff"/>
+            <circle cx="43" cy="-80" r="7" fill="#fff"/>
+          </g>
+        </g>
+
+        <!-- REINDEER: standing on the peak, red nose blinking -->
+        <g class="crew crew--deer" data-crew="deer" tabindex="0" role="button" aria-label="The reindeer. Tap to boop the nose">
+          <g transform="translate(316 128)">
+            <!-- legs -->
+            <rect x="-30" y="-24" width="8" height="45" rx="3" fill="#8d5524"/>
+            <rect x="-16" y="-24" width="8" height="37" rx="3" fill="#7a4a1f"/>
+            <rect x="10" y="-24" width="8" height="28" rx="3" fill="#8d5524"/>
+            <rect x="22" y="-24" width="8" height="35" rx="3" fill="#7a4a1f"/>
+            <rect x="-31" y="19" width="10" height="5" rx="2" fill="#3d2410"/>
+            <rect x="-17" y="11" width="10" height="5" rx="2" fill="#3d2410"/>
+            <rect x="9" y="2" width="10" height="5" rx="2" fill="#3d2410"/>
+            <rect x="21" y="9" width="10" height="5" rx="2" fill="#3d2410"/>
+            <!-- body -->
+            <ellipse cx="0" cy="-36" rx="38" ry="20" fill="#a0632c"/>
+            <ellipse cx="2" cy="-28" rx="26" ry="9" fill="#e9c79c"/>
+            <path d="M-38 -42 q-10 -8 -6 -16 q6 6 8 10" fill="#e9c79c"/>
+            <!-- collar with a bell -->
+            <path d="M18 -52 q12 10 24 2" stroke="#e63946" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <circle cx="31" cy="-42" r="5" fill="#ffd60a"/>
+            <!-- neck & head -->
+            <path d="M18 -44 C24 -64 30 -74 38 -80 L52 -72 C44 -64 36 -52 32 -40 Z" fill="#a0632c"/>
+            <g class="deer-head">
+              <!-- antlers -->
+              <path d="M38 -96 C34 -112 26 -118 18 -122 M32 -110 C24 -110 20 -104 18 -100 M28 -116 C30 -124 28 -130 24 -134" stroke="#5e3a19" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <path d="M50 -96 C56 -112 64 -118 72 -120 M58 -110 C64 -112 70 -108 72 -104 M62 -116 C62 -124 66 -130 70 -132" stroke="#5e3a19" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <ellipse cx="46" cy="-86" rx="17" ry="15" fill="#a0632c"/>
+              <ellipse cx="60" cy="-80" rx="15" ry="10" fill="#b87a3e"/>
+              <ellipse cx="30" cy="-96" rx="9" ry="5" fill="#a0632c" transform="rotate(-30 30 -96)"/>
+              <ellipse cx="62" cy="-98" rx="9" ry="5" fill="#a0632c" transform="rotate(30 62 -98)"/>
+              <circle cx="44" cy="-90" r="4" fill="#1b1b2f"/>
+              <circle cx="45.4" cy="-91.4" r="1.4" fill="#fff"/>
+              <path d="M54 -74 q6 4 12 0" stroke="#5e3a19" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <!-- the nose -->
+              <circle class="deer-glow" cx="74" cy="-82" r="20" fill="url(#noseGlow)"/>
+              <circle class="deer-nose" cx="74" cy="-82" r="8" fill="#ff1f3d"/>
+              <circle cx="71" cy="-85" r="2.5" fill="#fff" opacity=".8"/>
+            </g>
+            <!-- tail -->
+            <path d="M-36 -44 q-8 -6 -4 -12 q4 4 6 8" fill="#fff"/>
+          </g>
+        </g>
+
+        <!-- SNOWMAN: on the right slope, hat that hops -->
+        <g class="crew crew--snowman" data-crew="snowman" tabindex="0" role="button" aria-label="The snowman. Tap to tip his hat">
+          <g transform="translate(408 188)">
+            <!-- arms -->
+            <path d="M-20 -52 L-46 -70 M-38 -64 L-44 -78" stroke="#5e3a19" stroke-width="4" stroke-linecap="round"/>
+            <path d="M22 -52 L48 -66 M40 -62 L50 -54" stroke="#5e3a19" stroke-width="4" stroke-linecap="round"/>
+            <!-- body -->
+            <circle cx="0" cy="-16" r="28" fill="#fff"/>
+            <circle cx="0" cy="-58" r="22" fill="#fff"/>
+            <circle cx="0" cy="-91" r="17" fill="#fff"/>
+            <path d="M-20 -24 a28 28 0 0 0 30 34" stroke="#cfe8ff" stroke-width="5" fill="none"/>
+            <circle cx="0" cy="-62" r="3" fill="#1b1b2f"/>
+            <circle cx="0" cy="-50" r="3" fill="#1b1b2f"/>
+            <circle cx="0" cy="-18" r="3" fill="#1b1b2f"/>
+            <!-- scarf -->
+            <path d="M-17 -77 q17 10 34 0 v8 q-17 10 -34 0 Z" fill="#c77dff"/>
+            <path d="M8 -72 l6 22 l9 -3 l-6 -20 Z" fill="#c77dff"/>
+            <path d="M-10 -74 v8 M0 -72 v8 M10 -74 v8" stroke="#9d4edd" stroke-width="3"/>
+            <!-- face -->
+            <circle cx="-6" cy="-95" r="2.6" fill="#1b1b2f"/>
+            <circle cx="7" cy="-95" r="2.6" fill="#1b1b2f"/>
+            <path d="M0 -90 L20 -86 L0 -85 Z" fill="#ff9e00"/>
+            <path d="M-8 -83 q8 6 15 0" stroke="#1b1b2f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-dasharray="1 3.5"/>
+            <!-- hat -->
+            <g class="snow-hat">
+              <rect x="-20" y="-108" width="40" height="6" rx="3" fill="#1b1b2f"/>
+              <rect x="-13" y="-134" width="26" height="28" rx="3" fill="#1b1b2f"/>
+              <rect x="-13" y="-114" width="26" height="6" fill="#e63946"/>
+              <circle cx="9" cy="-111" r="3.5" fill="#18b06a"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- speech bubble used by the crew -->
+        <g id="bubble" class="bubble" aria-hidden="true">
+          <rect id="bubble-box" x="0" y="0" width="120" height="40" rx="14" fill="#fff" stroke="#14123a" stroke-width="3"/>
+          <path id="bubble-tail" d="M0 0 l10 16 l8 -16 Z" fill="#fff" stroke="#14123a" stroke-width="3" stroke-linejoin="round"/>
+          <rect id="bubble-mask" x="0" y="0" width="22" height="6" fill="#fff"/>
+          <text id="bubble-text" x="60" y="27" text-anchor="middle">ho ho ho!</text>
+        </g>
+      </svg>
+
+      <div class="facade">
+        <div id="drawers" class="drawers" role="list" aria-label="Advent drawers, days 1 to 23"></div>
+        <div id="drawer-24-slot" class="drawer-24-slot"></div>
+      </div>
+      <div class="plinth" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>made by olivia</p>
+  </footer>
+
+  <!-- Little message for drawers that aren't ready yet -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- The card that pops out of the drawer -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <article class="card" role="dialog" aria-modal="true" aria-labelledby="card-title">
+      <div class="card__bar">
+        <button class="card__close" type="button" data-close aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="card__body">
+        <p id="card-date" class="card__date"></p>
+        <h2 id="card-title" class="card__title"></h2>
+        <figure id="card-figure" class="card__figure">
+          <img id="card-img" class="card__img" alt="" decoding="async">
+          <figcaption id="card-via" class="card__via"></figcaption>
+        </figure>
+        <p id="card-letter" class="card__letter" hidden></p>
+      </div>
+    </article>
+  </div>
+
+  <script src="days.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
