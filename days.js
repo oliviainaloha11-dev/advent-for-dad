@@ -11,7 +11,7 @@
 
   Day 24 is a letter instead of a picture:
     letter : the text. Line breaks are kept exactly as typed.
-    lang   : "ko" for Korean (uses the Korean font) or "en"
+    lang   : "en" for English, or "ko" for Korean (uses the Korean font)
 */
 
 window.ADVENT_DAYS = [
@@ -31,10 +31,10 @@ window.ADVENT_DAYS = [
   },
   {
     day: 3,
-    title: "A Christmas Eve reminder",
+    title: "Meeting her hero",
     image: "memes/day03.jpg",
-    alt: "“On Christmas Eve, don’t forget to leave cigarettes, shoes, Twinkies, and a Beretta 92 in the ductwork for John McClane.” A man peers into an air vent.",
-    via: "Daily Dot"
+    alt: "A tweet: “My dogs favorite toy is Santa, so we brought her to see him.” Left: a small white dog with her plush Santa toy. Right: the same dog sitting on a real Santa’s lap, mouth open in a huge happy grin.",
+    via: "Bored Panda"
   },
   {
     day: 4,
@@ -115,10 +115,10 @@ window.ADVENT_DAYS = [
   },
   {
     day: 15,
-    title: "Dad-joke-approved",
+    title: "Snow day: a full report",
     image: "memes/day15.jpg",
-    alt: "A tweet: “myrrh? i hardly nyrrh!!”",
-    via: "Daily Dot"
+    alt: "“Merry Christmas from my dog who overdid it in the snow.” A fluffy black-and-white dog covered head to paws in clumps of snowballs.",
+    via: "Bored Panda"
   },
   {
     day: 16,
@@ -180,6 +180,6 @@ window.ADVENT_DAYS = [
     day: 24,
     title: "To Dad",
     letter: `[letter coming soon]`,
-    lang: "ko"
+    lang: "en"
   }
 ];

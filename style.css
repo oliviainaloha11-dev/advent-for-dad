@@ -179,12 +179,7 @@ h1 {
   transform: rotate(2deg);
   margin-top: .1em;
 }
-.ko-word {
-  font-family: var(--kr);
-  color: var(--blue);
-  font-size: 1.08em;
-  letter-spacing: 0;
-}
+.dad-word { color: var(--blue); }
 
 .subtitle {
   display: inline-block;

@@ -1,8 +1,8 @@
-# 24 Days for 아빠
+# 24 Days for Dad
 
 An online advent calendar made as a Christmas gift for Dad. It's the loud, silly sibling of [24 Days for 엄마](https://oliviainaloha11-dev.github.io/advent-for-mom/).
 
-A bright red candy-striped house holds 24 colorful drawers. Santa, a red-nosed reindeer and a snowman hang out on the roof. From December 1 to 24, a new drawer unlocks each day. Opening it pulls the drawer out, pops some confetti, and a card jumps out with a Christmas meme. Day 24 is a long present-wrapped drawer at the bottom that holds a letter from Olivia.
+A bright red candy-striped house holds 24 colorful drawers. Santa, a red-nosed reindeer and a snowman hang out on the roof. From December 1 to 24, a new drawer unlocks each day. Opening it pulls the drawer out, pops some confetti, and a card jumps out with a Christmas meme (a few of them are dog memes, because it's a pet-loving house). Day 24 is a long present-wrapped drawer at the bottom that holds a letter from Olivia.
 
 **Live site:** https://oliviainaloha11-dev.github.io/advent-for-dad/
 
@@ -27,9 +27,9 @@ A bright red candy-striped house holds 24 colorful drawers. Santa, a red-nosed r
 | `memes/day01.jpg` … `day23.jpg` | The 23 meme pictures (resized to at most 900 px wide) |
 | `og-image.png` | 1200×630 image shown when the link is shared |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Browser tab and home-screen icons |
-| `dev/` | Local-only tools (not published): phone-width test pages and the source for `og-image.png` |
+| `dev/` | Local-only (not published): `review.html` (every meme on one page, plus spare dog memes in `dog-bank/`), the original downloads, phone-width test pages, and the source for `og-image.png` |
 
-Plain HTML, CSS and JavaScript. No frameworks and no build step. Fonts are Luckiest Guy, Fredoka and Jua (for Korean) from Google Fonts.
+Plain HTML, CSS and JavaScript. No frameworks and no build step. Fonts are Luckiest Guy and Fredoka from Google Fonts (Jua is loaded too, only for a letter written in Korean).
 
 ## Editing the content
 
@@ -55,17 +55,18 @@ Day 24 is a letter:
   title: "To Dad",
   letter: `Line one
 Line two`,
-  lang: "ko"   // "ko" uses the Korean font Jua, "en" uses Fredoka
+  lang: "en"   // "en" uses Fredoka; "ko" would use the Korean font Jua
 }
 ```
 
 - Line breaks inside the backticks are kept exactly as typed.
 - **Day 24 is still a placeholder** until the letter is written.
-- To swap a meme, replace the picture in `memes/` (keep the same file name, or update `image`) and update `title` and `alt`.
+- To swap a meme, replace the picture in `memes/` (keep the same file name, or update `image`) and update `title`, `alt` and `via`.
+- To see every meme at once, serve the folder (see below) and open http://localhost:8000/dev/review.html. Spare dog memes ready to swap in are in `dev/dog-bank/`.
 
 ## About the memes
 
-The 23 memes are popular internet Christmas memes collected from roundups on [Bored Panda](https://www.boredpanda.com/funny-hilarious-christmas-memes/) and [Daily Dot](https://www.dailydot.com/memes/christmas-memes/). Their original creators are unknown. Each card says which roundup it came from. They were picked to be dad-friendly: nothing crude, political or about drugs.
+The 23 memes are popular internet Christmas memes collected from roundups on Bored Panda ([Christmas memes](https://www.boredpanda.com/funny-hilarious-christmas-memes/), [pets](https://www.boredpanda.com/funny-christmas-pets/), [dogs ruining Christmas photos](https://www.boredpanda.com/dogs-ruined-christmas-photos/)) and [Daily Dot](https://www.dailydot.com/memes/christmas-memes/). Days 3 and 15 are dog memes; they replaced two that were too much of an inside reference. Their original creators are unknown. Each card says which roundup it came from. They were picked to be dad-friendly: nothing crude, political or about drugs.
 
 ## Updating the live site
 
