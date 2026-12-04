@@ -27,7 +27,7 @@ A bright red candy-striped house holds 24 colorful drawers. Santa, a red-nosed r
 | `memes/day01.jpg` … `day23.jpg` | The 23 meme pictures (resized to at most 900 px wide) |
 | `og-image.png` | 1200×630 image shown when the link is shared |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Browser tab and home-screen icons |
-| `dev/` | Local-only (not published): `review.html` (every meme on one page, plus spare dog memes in `dog-bank/`), the original downloads, phone-width test pages, and the source for `og-image.png` |
+| `dev/` | Local-only (not published): `review.html` (every meme on one page, plus spare dog memes in `dog-bank/`), Snoopy originals in `snoopy-originals/`, the original downloads, phone-width test pages, and the source for `og-image.png` |
 
 Plain HTML, CSS and JavaScript. No frameworks and no build step. Fonts are Luckiest Guy and Fredoka from Google Fonts (Jua is loaded too, only for a letter written in Korean).
 
@@ -66,7 +66,7 @@ Line two`,
 
 ## About the memes
 
-The 23 memes are popular internet Christmas memes collected from roundups on Bored Panda ([Christmas memes](https://www.boredpanda.com/funny-hilarious-christmas-memes/), [pets](https://www.boredpanda.com/funny-christmas-pets/), [dogs ruining Christmas photos](https://www.boredpanda.com/dogs-ruined-christmas-photos/)) and [Daily Dot](https://www.dailydot.com/memes/christmas-memes/). Days 3 and 15 are dog memes; they replaced two that were too much of an inside reference. Their original creators are unknown. Each card says which roundup it came from. They were picked to be dad-friendly: nothing crude, political or about drugs.
+The 23 memes are popular internet Christmas memes collected from roundups on Bored Panda ([Christmas memes](https://www.boredpanda.com/funny-hilarious-christmas-memes/), [pets](https://www.boredpanda.com/funny-christmas-pets/), [dogs ruining Christmas photos](https://www.boredpanda.com/dogs-ruined-christmas-photos/)) and [Daily Dot](https://www.dailydot.com/memes/christmas-memes/). Days 3 and 15 are dog memes and days 7, 8, 14 and 18 are Snoopy memes (from [Imgflip](https://imgflip.com/tag/snoopy) and [Know Your Meme](https://knowyourmeme.com/memes/subcultures/peanuts)); they replaced memes that leaned on references Dad might not know. Their original creators are unknown. Each card says which roundup it came from. They were picked to be dad-friendly: nothing crude, political or about drugs.
 
 ## Updating the live site
 

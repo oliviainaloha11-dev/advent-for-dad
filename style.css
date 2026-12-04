@@ -804,7 +804,8 @@ main {
 }
 .card__title {
   margin: 0 auto 1.1rem;
-  max-width: 22ch;
+  padding: 0 2.6rem;
+  max-width: calc(22ch + 5.2rem);
   font-family: var(--display);
   font-weight: 400;
   font-size: clamp(1.6rem, 6vw, 2.1rem);

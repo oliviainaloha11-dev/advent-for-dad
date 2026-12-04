@@ -59,17 +59,17 @@ window.ADVENT_DAYS = [
   },
   {
     day: 7,
-    title: "Year-end bonus season",
+    title: "Snoopy, but make it snow",
     image: "memes/day07.jpg",
-    alt: "“Not to brag, but check out my Christmas bonus.” Three slices of pizza on a paper plate.",
-    via: "Bored Panda"
+    alt: "A snow sculpture of Snoopy lying on top of his doghouse, with a black nose and ear. “Have a Charlie Brown Christmas.”",
+    via: "Imgflip"
   },
   {
     day: 8,
-    title: "Gift responsibly",
+    title: "Prove you’re not a robot",
     image: "memes/day08.jpg",
-    alt: "A Greenland shark swims in dark water. “I am not a toy. I am not a Christmas present. I am a 400 year commitment. Please think hard before you give someone a Greenland Shark this Christmas.”",
-    via: "Daily Dot"
+    alt: "Snoopy at a laptop facing a CAPTCHA: “Before proceeding you must identify the image below: house, bed, plane.” The picture is his red doghouse.",
+    via: "Know Your Meme"
   },
   {
     day: 9,
@@ -108,10 +108,10 @@ window.ADVENT_DAYS = [
   },
   {
     day: 14,
-    title: "Lyrics, taken literally",
+    title: "Holiday mail season",
     image: "memes/day14.jpg",
-    alt: "“Trees during Christmas”: trees wrapped in glowing lights. “The birds in their nests”: three men squinting, wide awake in bed, lit up by a bright light.",
-    via: "Daily Dot"
+    alt: "Snoopy happily dancing, with a thought bubble: “I can’t wait to beat up the mailman again.”",
+    via: "Imgflip"
   },
   {
     day: 15,
@@ -136,10 +136,10 @@ window.ADVENT_DAYS = [
   },
   {
     day: 18,
-    title: "The Christmas movie debate, settled",
+    title: "December mood",
     image: "memes/day18.jpg",
-    alt: "Two-panel meme of a man pointing at a whiteboard. Top: “The fellowship leaves Rivendell on the 25th of December.” Bottom: “Thus, LOTR is a Christmas movie.”",
-    via: "Daily Dot"
+    alt: "Snoopy happily dancing, with a thought bubble: “So much to do, not enough hours in the day… but life is good.”",
+    via: "Imgflip"
   },
   {
     day: 19,
