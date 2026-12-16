@@ -60,7 +60,7 @@ Line two`,
 ```
 
 - Line breaks inside the backticks are kept exactly as typed.
-- **Day 24 is still a placeholder** until the letter is written.
+- Day 24 holds Olivia's letter (added 2026-12-16).
 - To swap a meme, replace the picture in `memes/` (keep the same file name, or update `image`) and update `title`, `alt` and `via`.
 - To see every meme at once, serve the folder (see below) and open http://localhost:8000/dev/review.html. Spare dog memes ready to swap in are in `dev/dog-bank/`.
 

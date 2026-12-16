@@ -179,7 +179,13 @@ window.ADVENT_DAYS = [
   {
     day: 24,
     title: "To Dad",
-    letter: `[letter coming soon]`,
+    letter: `Dear Dad,
+Merry Christmas! 🎄 I hope you liked my advent calendar. Hopefully it made you smile (or laugh) 😆
+I'm so happy you're my dad.
+You're so fun and thoughtful to be around, and I know you're always there for me. I love traveling with you, and I love that you get just as into the things I like as I do (K-pop concerts included). You've also taught me that life's too short to stay stuck in the past, and you're totally right.
+I'm glad you're coming to Korea so we can spend the holidays together! Remember to take care of yourself and stay healthy, okay?
+Love you lots,
+Olivia 🥰`,
     lang: "en"
   }
 ];
